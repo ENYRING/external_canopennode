@@ -303,6 +303,10 @@ uint8_t CO_SYNC_process(
     uint8_t ret = 0;
     uint32_t timerNew;
 
+    if (SYNC == NULL || SYNC->operatingState == NULL) {
+        return 2;
+    }
+
     if(*SYNC->operatingState == CO_NMT_OPERATIONAL || *SYNC->operatingState == CO_NMT_PRE_OPERATIONAL){
         /* update sync timer, no overflow */
         timerNew = SYNC->timer + timeDifference_us;
