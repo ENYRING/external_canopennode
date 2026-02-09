@@ -1102,6 +1102,8 @@ CO_SDOclient_return_t CO_SDOclientUpload(
         }
         SDO_C->timeoutTimer = 0;
         CLEAR_CANrxNew(SDO_C->CANrxNew);
+    } else {
+        ret = CO_SDOcli_waitingCANResponse;
     }
 
 /*  TMO *************************************************************************************************** */

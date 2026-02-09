@@ -47,6 +47,8 @@ extern "C" {
  * Return values of SDO client functions.
  */
 typedef enum{
+    /** Waiting for a CAN response */
+    CO_SDOcli_waitingCANResponse        = 5,
     /** Transmit buffer is full. Waiting */
     CO_SDOcli_transmittBufferFull       = 4,
     /** Block download is in progress. Sending train of messages */
